@@ -1,0 +1,21 @@
+//PizaList.jsx dùng để hiển thị danh sách các pizza, dữ liệu của các pizza được lấy từ pizzaData.js
+import React from 'react';
+import PizzaCard from '../components/PizzaCard';
+import { pizzaList } from '../data/pizzaList';
+import { Container, Row, Col } from 'react-bootstrap';  
+function PizzaList() {
+    {/* Sử dụng hàm map để lặp qua mảng pizzaLists, dữ liệu được chứa trong Container React-bootstrap */}
+    return (
+        <Container className="my-5">
+            <h2 className="text-center mb-4">Our Pizza Menu</h2>
+            <Row xs={1} sm={2} md={3} lg={4} className="g-4">
+                {pizzaList.map((pizza) => (
+                    <Col key={pizza.id} className="d-flex"> 
+                        <PizzaCard pizza={pizza} />
+                    </Col>
+                ))}
+            </Row>
+        </Container>
+    );
+}
+export default PizzaList;
